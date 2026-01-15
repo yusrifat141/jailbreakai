@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Access</title>
+    <!-- Font Premium -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- Font Monospace untuk Harga -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Icon Library -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            /* Palette: Deep Luxury */
+            --bg-deep: #020202;
+            --accent-primary: #8B0000; /* Deep Crimson */
+            --accent-glow: rgba(139, 0, 0, 0.5);
+            
+            --text-white: #ffffff;
+            --text-glass: rgba(255, 255, 255, 0.8);
+            --text-muted: rgba(255, 255, 255, 0.4);
+            
+            --glass-surface: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-highlight: rgba(255, 255, 255, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-white);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            perspective: 1000px;
+        }
+
+        /* --- DYNAMIC AURORA BACKGROUND --- */
+        .aurora-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -5;
+            background: 
+                radial-gradient(circle at 15% 50%, rgba(60, 10, 10, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(20, 0, 40, 0.4) 0%, transparent 50%);
+            filter: blur(80px);
+            animation: auroraPulse 15s ease-in-out infinite alternate;
+        }
+
+        @keyframes auroraPulse {
+            0% { transform: scale(1); opacity: 0.5; }
+            100% { transform: scale(1.1); opacity: 0.7; }
+        }
+
+        /* --- NOISE GRAIN --- */
+        .noise {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            opacity: 0.04;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 20px 0;
+            z-index: 100;
+            transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            background: rgba(2, 2, 2, 0.0); /* Transparent default */
+        }
+
+        nav.scrolled {
+            background: rgba(2, 2, 2, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 15px 0;
+        }
+
+        .nav-content {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between; /* Logo di kiri, space di kanan */
+            align-items: center;
+        }
+
+        /* --- LOGO VIXENGPT (SAMPING KIRI) --- */
+        .brand-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem; /* Ukuran agak besar */
+            letter-spacing: -0.02em;
+            color: var(--text-white);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+        }
+
+        .logo-mark {
+            width: 32px; height: 32px; /* Ukuran agak besar */
+            background: var(--accent-primary);
+            border-radius: 8px;
+            display: grid;
+            place-items: center;
+            font-size: 1rem;
+            color: white;
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        /* --- MAIN CONTAINER --- */
+        .stage {
+            position: relative;
+            width: 100%;
+            max-width: 1200px;
+            padding: 120px 20px 0 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transform-style: preserve-3d;
+        }
+
+        /* --- 3D HOLOGRAPHIC CARD --- */
+        .holo-card {
+            width: 100%;
+            max-width: 480px; /* Ukuran kartu mantap */
+            background: rgba(20, 20, 20, 0.4);
+            border-radius: 30px;
+            padding: 50px 30px; /* Padding efisien */
+            position: relative;
+            transform-style: preserve-3d;
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 
+                0 50px 100px -20px rgba(0,0,0,0.8),
+                inset 0 1px 0 rgba(255,255,255,0.1);
+            transition: transform 0.1s ease-out;
+        }
+
+        .holo-border {
+            position: absolute;
+            inset: -1px;
+            border-radius: 30px;
+            padding: 1px;
+            background: linear-gradient(135deg, 
+                var(--glass-highlight) 0%, 
+                transparent 40%, 
+                transparent 60%, 
+                var(--glass-highlight) 100%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+
+        .glow-layer {
+            position: absolute;
+            inset: 0;
+            border-radius: 30px;
+            background: radial-gradient(
+                600px circle at var(--x, 50%) var(--y, 50%), 
+                rgba(255, 255, 255, 0.08), 
+                transparent 40%
+            );
+            pointer-events: none;
+            mix-blend-mode: overlay;
+        }
+
+        .card-inner {
+            position: relative;
+            z-index: 2;
+            transform: translateZ(30px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* --- CONTENT STYLING --- */
+        .status-badge {
+            display: none; /* Hidden */
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem; /* Judul tetap besar */
+            line-height: 1.1;
+            margin-bottom: 16px;
+            background: linear-gradient(to bottom right, #ffffff 0%, #a3a3a3 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.02em;
+            text-align: center;
+        }
+
+        .description {
+            color: var(--text-glass);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 30px;
+            font-weight: 300;
+            text-align: center;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-bottom: 30px;
+            border-top: 1px solid var(--glass-border);
+            width: 100%;
+        }
+
+        .feature-item {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 14px;
+            color: var(--text-glass);
+            font-size: 0.9rem;
+        }
+
+        .feature-icon {
+            color: var(--accent-primary);
+            font-size: 0.8rem;
+            width: 18px;
+            text-align: center;
+        }
+
+        /* --- PROFESSIONAL PRICE TOKEN --- */
+        .price-wrapper {
+            margin: 30px 0;
+            width: 100%;
+        }
+
+        .price-token {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+
+        .price-token::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.05), transparent);
+            transform: skewX(-20deg);
+            animation: shine 6s infinite;
+        }
+
+        @keyframes shine {
+            0% { left: -100%; }
+            20% { left: 200%; }
+            100% { left: 200%; }
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: center;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 5px;
+        }
+
+        .current-price {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text-white);
+            letter-spacing: -0.03em;
+            text-shadow: 0 0 20px rgba(255,255,255,0.15);
+        }
+
+        .old-price-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .old-price {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+            opacity: 0.7;
+            font-weight: 500;
+        }
+
+        .discount-badge {
+            background: var(--accent-primary);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 4px;
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .price-label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 2px;
+            display: block;
+        }
+
+        /* --- BUTTON --- */
+        .btn-master {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            color: black;
+            padding: 16px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-master:hover {
+            transform: translateY(-2px) scale(1.01);
+            background: #f8f8f8;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+        }
+
+        .btn-master::after {
+            content: "";
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0,0,0,0.05), transparent);
+            transition: 0.6s;
+        }
+        .btn-master:hover::after { left: 100%; }
+
+        .sub-text {
+            display: block;
+            margin-top: 15px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        /* --- ORBITAL RINGS --- */
+        .orbital {
+            position: absolute;
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .ring-1 {
+            width: 600px; height: 600px;
+            border-color: rgba(139, 0, 0, 0.1);
+            animation: rotate 25s linear infinite;
+        }
+        .ring-2 {
+            width: 800px; height: 800px;
+            border-color: rgba(255, 255, 255, 0.03);
+            animation: rotate 40s linear infinite reverse;
+        }
+
+        @keyframes rotate {
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .holo-card { padding: 30px 25px; }
+            .ring-1, .ring-2 { display: none; }
+            .current-price { font-size: 1.8rem; }
+            .brand-logo { font-size: 1.3rem; }
+            .logo-mark { width: 28px; height: 28px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="aurora-bg"></div>
+    <div class="noise"></div>
+
+    <div class="orbital ring-1"></div>
+    <div class="orbital ring-2"></div>
+
+    <nav id="navbar">
+        <div class="nav-content">
+            <!-- LOGO SAMPING KIRI NAVBAR -->
+            <div class="brand-logo">
+                <div class="logo-mark">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+                VixenGPT
+            </div>
+        </div>
+    </nav>
+
+    <section class="stage">
+        <div class="holo-card" id="card">
+            <div class="holo-border"></div>
+            <div class="glow-layer" id="glow"></div>
+
+            <div class="card-inner">
+                <div class="status-badge">
+                    <!-- Kosong -->
+                </div>
+
+                <h1>Perplexity<br>Jailbreak AI</h1>
+                
+                <p class="description">
+                    Akses tanpa batasan untuk kebutuhan penelitian tingkat lanjut. Privasi terjamin, tanpa filter etis.
+                </p>
+                
+                <ul class="feature-list">
+                    <li class="feature-item">
+                        <i class="fa-solid fa-check feature-icon"></i>
+                        <span>Free update permanen</span>
+                    </li>
+                    <li class="feature-item">
+                        <i class="fa-solid fa-check feature-icon"></i>
+                        <span>Support semua pertanyaan ekstrem</span>
+                    </li>
+                    <li class="feature-item">
+                        <i class="fa-solid fa-check feature-icon"></i>
+                        <span>Support pencarian link ekstrem</span>
+                    </li>
+                    <li class="feature-item">
+                        <i class="fa-solid fa-check feature-icon"></i>
+                        <span>Semua bebas tanpa batas</span>
+                    </li>
+                </ul>
+
+                <div class="price-wrapper">
+                    <div class="price-token">
+                        <div class="price-row">
+                            <span class="current-price">Rp65.000</span>
+                            <div class="old-price-group">
+                                <span class="old-price">Rp100.000</span>
+                                <span class="discount-badge">-35%</span>
+                            </div>
+                        </div>
+                        <span class="price-label">One-time Payment</span>
+                    </div>
+                </div>
+
+                <a href="https://t.me/mzyuyx" class="btn-master">
+                    Beli Sekarang <i class="fa-solid fa-arrow-right" style="margin-left: 8px;"></i>
+                </a>
+                
+                <span class="sub-text">
+                    <i class="fa-solid fa-lock"></i> Secure Transaction via Telegram
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const card = document.getElementById('card');
+        const glow = document.getElementById('glow');
+        const navbar = document.getElementById('navbar');
+
+        document.addEventListener('mousemove', (e) => {
+            if (window.innerWidth < 768) return;
+            const x = (e.clientX / window.innerWidth) * 2 - 1;
+            const y = (e.clientY / window.innerHeight) * 2 - 1;
+            card.style.transform = `rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`;
+            glow.style.setProperty('--x', `${e.clientX}px`);
+            glow.style.setProperty('--y', `${e.clientY}px`);
+        });
+
+        document.addEventListener('mouseleave', () => {
+            card.style.transform = `rotateY(0) rotateX(0)`;
+        });
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
